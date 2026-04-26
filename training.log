@@ -1,0 +1,242 @@
+2026-04-25 23:24:54,688 | INFO | malicious_url_detector | Estimated runtime depends on optional dependencies and hardware.
+2026-04-25 23:24:55,535 | INFO | src.data_loader | Loaded dataset All.csv with shape=(36707, 80) mode=raw_url label_column=URL_Type_obf_Type url_column=avgdomaintokenlen
+2026-04-25 23:25:12,813 | INFO | malicious_url_detector | Estimated runtime depends on optional dependencies and hardware.
+2026-04-25 23:25:13,327 | INFO | src.data_loader | Loaded dataset All.csv with shape=(36707, 80) mode=numeric_only label_column=URL_Type_obf_Type url_column=None
+2026-04-25 23:25:13,626 | INFO | src.ml_models | Training ML model: Logistic Regression
+2026-04-25 23:25:16,337 | INFO | src.ml_models | Training ML model: Naive Bayes
+2026-04-25 23:25:16,338 | WARNING | src.ml_models | Skipping Naive Bayes because features contain negative values.
+2026-04-25 23:25:16,338 | INFO | src.ml_models | Training ML model: Gaussian NB
+2026-04-25 23:25:16,430 | INFO | src.ml_models | Training ML model: K-Nearest Neighbors
+2026-04-25 23:25:18,309 | INFO | src.ml_models | Training ML model: Decision Tree
+2026-04-25 23:25:23,418 | INFO | src.ml_models | Training ML model: Random Forest
+2026-04-25 23:25:23,686 | ERROR | src.ml_models | Failed to train Random Forest: 
+All the 5 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+5 fits failed with the following error:
+Traceback (most recent call last):
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\sklearn\model_selection\_validation.py", line 859, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\sklearn\base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\sklearn\ensemble\_forest.py", line 486, in fit
+    trees = Parallel(
+    ...<2 lines>...
+        prefer="threads",
+    )(
+        delayed(_parallel_build_trees)(
+    ...<12 lines>...
+        for i, t in enumerate(trees)
+    )
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\sklearn\utils\parallel.py", line 82, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\parallel.py", line 2070, in __call__
+    next(output)
+    ~~~~^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\parallel.py", line 1675, in _get_outputs
+    self._start(iterator, pre_dispatch)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\parallel.py", line 1658, in _start
+    if self.dispatch_one_batch(iterator):
+       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\parallel.py", line 1540, in dispatch_one_batch
+    self._dispatch(tasks)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\parallel.py", line 1437, in _dispatch
+    job = self._backend.submit(batch, callback=batch_tracker)
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\_parallel_backends.py", line 339, in submit
+    return self._get_pool().apply_async(
+           ~~~~~~~~~~~~~~^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\_parallel_backends.py", line 507, in _get_pool
+    self._pool = ThreadPool(self._n_jobs)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\multiprocessing\pool.py", line 930, in __init__
+    Pool.__init__(self, processes, initializer, initargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\multiprocessing\pool.py", line 196, in __init__
+    self._change_notifier = self._ctx.SimpleQueue()
+                            ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sidla\miniconda3\Lib\multiprocessing\context.py", line 113, in SimpleQueue
+    return SimpleQueue(ctx=self.get_context())
+  File "C:\Users\sidla\miniconda3\Lib\multiprocessing\queues.py", line 360, in __init__
+    self._reader, self._writer = connection.Pipe(duplex=False)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\multiprocessing\connection.py", line 575, in Pipe
+    h2 = _winapi.CreateFile(
+        address, access, 0, _winapi.NULL, _winapi.OPEN_EXISTING,
+        _winapi.FILE_FLAG_OVERLAPPED, _winapi.NULL
+        )
+PermissionError: [WinError 5] Accès refusé
+Traceback (most recent call last):
+  File "C:\Users\sidla\Downloads\IASD\Semestre2\Srcurite des donnees\mini project\malicious_url_detector\src\ml_models.py", line 115, in train_ml_models
+    cv_scores = cross_val_score(
+        clone(estimator),
+    ...<4 lines>...
+        n_jobs=1,
+    )
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\sklearn\utils\_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\sklearn\model_selection\_validation.py", line 677, in cross_val_score
+    cv_results = cross_validate(
+        estimator=estimator,
+    ...<9 lines>...
+        error_score=error_score,
+    )
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\sklearn\utils\_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\sklearn\model_selection\_validation.py", line 419, in cross_validate
+    _warn_or_raise_about_fit_failures(results, error_score)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\sklearn\model_selection\_validation.py", line 505, in _warn_or_raise_about_fit_failures
+    raise ValueError(all_fits_failed_message)
+ValueError: 
+All the 5 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+5 fits failed with the following error:
+Traceback (most recent call last):
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\sklearn\model_selection\_validation.py", line 859, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\sklearn\base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\sklearn\ensemble\_forest.py", line 486, in fit
+    trees = Parallel(
+    ...<2 lines>...
+        prefer="threads",
+    )(
+        delayed(_parallel_build_trees)(
+    ...<12 lines>...
+        for i, t in enumerate(trees)
+    )
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\sklearn\utils\parallel.py", line 82, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\parallel.py", line 2070, in __call__
+    next(output)
+    ~~~~^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\parallel.py", line 1675, in _get_outputs
+    self._start(iterator, pre_dispatch)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\parallel.py", line 1658, in _start
+    if self.dispatch_one_batch(iterator):
+       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\parallel.py", line 1540, in dispatch_one_batch
+    self._dispatch(tasks)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\parallel.py", line 1437, in _dispatch
+    job = self._backend.submit(batch, callback=batch_tracker)
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\_parallel_backends.py", line 339, in submit
+    return self._get_pool().apply_async(
+           ~~~~~~~~~~~~~~^^
+  File "C:\Users\sidla\miniconda3\Lib\site-packages\joblib\_parallel_backends.py", line 507, in _get_pool
+    self._pool = ThreadPool(self._n_jobs)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\multiprocessing\pool.py", line 930, in __init__
+    Pool.__init__(self, processes, initializer, initargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\multiprocessing\pool.py", line 196, in __init__
+    self._change_notifier = self._ctx.SimpleQueue()
+                            ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sidla\miniconda3\Lib\multiprocessing\context.py", line 113, in SimpleQueue
+    return SimpleQueue(ctx=self.get_context())
+  File "C:\Users\sidla\miniconda3\Lib\multiprocessing\queues.py", line 360, in __init__
+    self._reader, self._writer = connection.Pipe(duplex=False)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\sidla\miniconda3\Lib\multiprocessing\connection.py", line 575, in Pipe
+    h2 = _winapi.CreateFile(
+        address, access, 0, _winapi.NULL, _winapi.OPEN_EXISTING,
+        _winapi.FILE_FLAG_OVERLAPPED, _winapi.NULL
+        )
+PermissionError: [WinError 5] Accès refusé
+
+2026-04-25 23:25:23,689 | INFO | src.ml_models | Training ML model: AdaBoost
+2026-04-25 23:26:07,224 | INFO | src.ml_models | Training ML model: SVM
+2026-04-25 23:27:41,562 | INFO | malicious_url_detector | Estimated runtime depends on optional dependencies and hardware.
+2026-04-25 23:27:42,126 | INFO | src.data_loader | Loaded dataset All.csv with shape=(36707, 80) mode=numeric_only label_column=URL_Type_obf_Type url_column=None
+2026-04-25 23:27:42,389 | INFO | src.ml_models | Training ML model: Logistic Regression
+2026-04-25 23:27:45,278 | INFO | src.ml_models | Training ML model: Naive Bayes
+2026-04-25 23:27:45,279 | WARNING | src.ml_models | Skipping Naive Bayes because features contain negative values.
+2026-04-25 23:27:45,279 | INFO | src.ml_models | Training ML model: Gaussian NB
+2026-04-25 23:27:45,373 | INFO | src.ml_models | Training ML model: K-Nearest Neighbors
+2026-04-25 23:27:46,964 | INFO | src.ml_models | Training ML model: Decision Tree
+2026-04-25 23:27:52,422 | INFO | src.ml_models | Training ML model: Random Forest
+2026-04-25 23:30:06,947 | INFO | src.ml_models | Training ML model: AdaBoost
+2026-04-25 23:31:00,157 | INFO | src.ml_models | Training ML model: SVM
+2026-04-25 23:36:56,917 | INFO | src.ml_models | Training ML model: Gradient Boosting
+2026-04-25 23:38:13,018 | INFO | malicious_url_detector | Estimated runtime depends on optional dependencies and hardware.
+2026-04-25 23:38:13,511 | INFO | src.data_loader | Loaded dataset All.csv with shape=(36707, 80) mode=numeric_only label_column=URL_Type_obf_Type url_column=None
+2026-04-25 23:38:13,797 | INFO | src.ml_models | Training ML model: Logistic Regression
+2026-04-25 23:38:16,801 | INFO | src.ml_models | Training ML model: Naive Bayes
+2026-04-25 23:38:16,802 | WARNING | src.ml_models | Skipping Naive Bayes because features contain negative values.
+2026-04-25 23:38:16,802 | INFO | src.ml_models | Training ML model: Gaussian NB
+2026-04-25 23:38:16,912 | INFO | src.ml_models | Training ML model: K-Nearest Neighbors
+2026-04-25 23:38:18,652 | INFO | src.ml_models | Training ML model: Decision Tree
+2026-04-25 23:38:23,990 | INFO | src.ml_models | Training ML model: Random Forest
+2026-04-25 23:40:25,977 | INFO | src.ml_models | Training ML model: AdaBoost
+2026-04-25 23:41:21,371 | INFO | src.ml_models | Training ML model: SVM
+2026-04-25 23:50:41,965 | INFO | src.ml_models | Training ML model: Gradient Boosting
+2026-04-25 23:58:33,873 | INFO | malicious_url_detector | Estimated runtime depends on optional dependencies and hardware.
+2026-04-25 23:58:34,562 | INFO | src.data_loader | Loaded dataset All.csv with shape=(36707, 80) mode=numeric_only label_column=URL_Type_obf_Type url_column=None
+2026-04-25 23:58:34,871 | INFO | src.ml_models | Training ML model: Logistic Regression
+2026-04-25 23:58:38,724 | INFO | src.ml_models | Training ML model: Naive Bayes
+2026-04-25 23:58:38,725 | WARNING | src.ml_models | Skipping Naive Bayes because features contain negative values.
+2026-04-25 23:58:38,725 | INFO | src.ml_models | Training ML model: Gaussian NB
+2026-04-25 23:58:38,870 | INFO | src.ml_models | Training ML model: K-Nearest Neighbors
+2026-04-25 23:58:41,237 | INFO | src.ml_models | Training ML model: Decision Tree
+2026-04-25 23:58:47,249 | INFO | src.ml_models | Training ML model: Random Forest
+2026-04-25 23:59:56,476 | INFO | src.ml_models | Training ML model: AdaBoost
+2026-04-26 00:00:23,113 | INFO | src.ml_models | Training ML model: SVM
+2026-04-26 00:13:47,895 | INFO | malicious_url_detector | Estimated runtime depends on optional dependencies and hardware.
+2026-04-26 00:13:48,604 | INFO | src.data_loader | Loaded dataset All.csv with shape=(36707, 80) mode=numeric_only label_column=URL_Type_obf_Type url_column=None
+2026-04-26 00:13:48,953 | INFO | src.ml_models | Training ML model: Logistic Regression
+2026-04-26 00:13:53,519 | INFO | src.ml_models | Training ML model: Naive Bayes
+2026-04-26 00:13:53,520 | WARNING | src.ml_models | Skipping Naive Bayes because features contain negative values.
+2026-04-26 00:13:53,520 | INFO | src.ml_models | Training ML model: Gaussian NB
+2026-04-26 00:13:53,698 | INFO | src.ml_models | Training ML model: K-Nearest Neighbors
+2026-04-26 00:13:56,077 | INFO | src.ml_models | Training ML model: Decision Tree
+2026-04-26 00:14:02,404 | INFO | src.ml_models | Training ML model: Random Forest
+2026-04-26 00:15:15,960 | INFO | src.ml_models | Training ML model: AdaBoost
+2026-04-26 00:15:44,068 | INFO | src.ml_models | Training ML model: SVM
+2026-04-26 00:16:10,575 | INFO | src.ml_models | Training ML model: Gradient Boosting
+2026-04-26 00:19:46,956 | WARNING | src.dl_models | PyTorch is not installed; skipping deep learning models.
+2026-04-26 00:21:00,210 | WARNING | src.hyperparameter_tuning | pyswarms not installed; skipping PSO tuning.
+2026-04-26 00:21:00,417 | INFO | malicious_url_detector | Training completed in 432.52 seconds
+2026-04-26 00:54:49,460 | INFO | malicious_url_detector | Estimated runtime depends on optional dependencies and hardware.
+2026-04-26 00:54:50,192 | INFO | src.data_loader | Loaded dataset All.csv with shape=(36707, 80) mode=numeric_only label_column=URL_Type_obf_Type url_column=None
+2026-04-26 00:54:50,503 | INFO | src.ml_models | Training ML model: Logistic Regression
+2026-04-26 00:54:53,069 | INFO | src.ml_models | Training ML model: Naive Bayes
+2026-04-26 00:54:53,069 | WARNING | src.ml_models | Skipping Naive Bayes because features contain negative values.
+2026-04-26 00:54:53,069 | INFO | src.ml_models | Training ML model: Gaussian NB
+2026-04-26 00:54:53,138 | INFO | src.ml_models | Training ML model: K-Nearest Neighbors
+2026-04-26 00:54:57,599 | INFO | src.ml_models | Training ML model: Decision Tree
+2026-04-26 00:55:01,400 | INFO | src.ml_models | Training ML model: Random Forest
+2026-04-26 00:55:45,231 | INFO | src.ml_models | Training ML model: AdaBoost
+2026-04-26 00:56:02,609 | INFO | src.ml_models | Training ML model: SVM
+2026-04-26 00:56:12,383 | INFO | src.ml_models | Training ML model: Gradient Boosting
+2026-04-26 00:58:15,481 | INFO | src.ml_models | Training ML model: XGBoost
+2026-04-26 00:58:45,746 | INFO | src.ml_models | Training ML model: LightGBM
+2026-04-26 00:58:55,156 | INFO | src.dl_models | Training DL model: MLP
+2026-04-26 01:19:55,829 | INFO | malicious_url_detector | Estimated runtime depends on optional dependencies and hardware.
+2026-04-26 01:19:56,352 | INFO | src.data_loader | Loaded dataset All.csv with shape=(36707, 80) mode=numeric_only label_column=URL_Type_obf_Type url_column=None
+2026-04-26 01:19:56,653 | INFO | src.ml_models | Training ML model: Logistic Regression
+2026-04-26 01:19:59,237 | INFO | src.ml_models | Training ML model: Naive Bayes
+2026-04-26 01:19:59,238 | WARNING | src.ml_models | Skipping Naive Bayes because features contain negative values.
+2026-04-26 01:19:59,238 | INFO | src.ml_models | Training ML model: Gaussian NB
+2026-04-26 01:19:59,307 | INFO | src.ml_models | Training ML model: K-Nearest Neighbors
+2026-04-26 01:20:03,371 | INFO | src.ml_models | Training ML model: Decision Tree
+2026-04-26 01:20:07,031 | INFO | src.ml_models | Training ML model: Random Forest
+2026-04-26 01:20:50,608 | INFO | src.ml_models | Training ML model: AdaBoost
+2026-04-26 01:21:06,790 | INFO | src.ml_models | Training ML model: SVM
+2026-04-26 01:21:15,174 | INFO | src.ml_models | Training ML model: Gradient Boosting
+2026-04-26 01:23:17,826 | INFO | src.ml_models | Training ML model: XGBoost
+2026-04-26 01:23:48,309 | INFO | src.ml_models | Training ML model: LightGBM
+2026-04-26 01:23:58,436 | INFO | src.dl_models | Training DL model: MLP
